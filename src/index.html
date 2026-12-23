@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Oleksandr Simkin — Developer Portfolio</title>
-<meta name="description" content="Oleksandr Simkin — JavaScript / Node.js developer based in Germany. Projects: Tempasi (template marketplace), Uri (scenario engine). Open to remote, part-time work.">
+<meta name="description" content="Oleksandr Simkin — JavaScript / Node.js developer based in Germany. Projects: Leo (personal AI assistant), Tempasi (template marketplace), Uri (scenario engine). Open to remote, part-time work.">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="theme-color" content="#111D16">
@@ -230,7 +230,7 @@
   }
   .p-section h2 .num{ font-family:var(--font-mono); font-size:13px; color:var(--white-dim); }
 
-  .p-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:16px; }
+  .p-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:16px; }
   .p-card{
     background:var(--panel-green);
     border:1px solid var(--border-green);
@@ -470,6 +470,63 @@
       <div class="p-grid">
         <div class="p-card">
           <div class="p-card-head">
+            <h3 data-i18n="leo_title">Leo — Personal AI Assistant</h3>
+            <div class="card-switch" role="group" aria-label="View mode">
+              <button class="cs-text active" onclick="toggleCardView(this)" aria-pressed="true" aria-label="Text"></button>
+              <button class="cs-img" onclick="toggleCardView(this)" aria-pressed="false" aria-label="Images"></button>
+            </div>
+          </div>
+          <div class="card-view active" data-view="text">
+            <span class="p-card-tag" data-i18n="leo_tag">ai assistant · built on Uri</span>
+            <p data-i18n="leo_desc">My personal AI assistant, in daily use. I talk to it by voice from an iPhone or in Telegram; it plans my day, keeps notes and to-do lists, sorts incoming email, follows the news and searches job boards. An extended version of Uri handles whatever plain rules can decide, and language models do the rest: if the main model is unavailable, the next one in the chain takes over, with a local model as the last resort. Before an email reaches a model, amounts, account numbers, phone numbers and addresses are masked; file actions requested by a model pass a permission check first. 636 tests. The interface is in Russian, the source is private.</p>
+            <div class="p-card-stack"><span>Node.js</span><span>LLM APIs</span><span>Telegram Bot API</span><span>IMAP</span></div>
+          </div>
+          <div class="card-view card-images" data-view="img">
+            <svg viewBox="0 0 300 200" role="button" aria-label="Leo: voice and Telegram requests go to Uri, which answers by rules or calls a chain of language models" tabindex="0" onclick="openLightboxFromThumb(this)" onkeydown="thumbKey(event, this)">
+              <rect x="0" y="0" width="300" height="200" fill="var(--bg-green)"/>
+              <line x1="75" y1="42" x2="125" y2="66" stroke="var(--gold-dim)"/>
+              <line x1="225" y1="42" x2="175" y2="66" stroke="var(--gold-dim)"/>
+              <line x1="110" y1="94" x2="75" y2="118" stroke="var(--gold-dim)"/>
+              <line x1="190" y1="94" x2="225" y2="118" stroke="var(--gold-dim)"/>
+              <line x1="225" y1="140" x2="225" y2="146" stroke="var(--gold-dim)"/>
+              <line x1="225" y1="164" x2="225" y2="170" stroke="var(--gold-dim)"/>
+              <rect x="18" y="16" width="114" height="26" fill="var(--panel-green-2)" stroke="var(--gold)"/>
+              <text x="75" y="32" text-anchor="middle" font-family="monospace" font-size="8.5" fill="var(--gold-bright)">iPhone voice</text>
+              <rect x="168" y="16" width="114" height="26" fill="var(--panel-green-2)" stroke="var(--gold)"/>
+              <text x="225" y="32" text-anchor="middle" font-family="monospace" font-size="8.5" fill="var(--gold-bright)">Telegram</text>
+              <rect x="80" y="66" width="140" height="28" fill="var(--panel-green-2)" stroke="var(--gold)"/>
+              <text x="150" y="83" text-anchor="middle" font-family="monospace" font-size="9.5" fill="var(--gold-bright)">Uri: rules first</text>
+              <rect x="18" y="118" width="114" height="70" fill="var(--panel-green-2)" stroke="var(--gold-dim)"/>
+              <text x="75" y="156" text-anchor="middle" font-family="monospace" font-size="9" fill="var(--white)">skills</text>
+              <rect x="168" y="118" width="114" height="22" fill="var(--panel-green-2)" stroke="var(--gold-dim)"/>
+              <text x="225" y="132" text-anchor="middle" font-family="monospace" font-size="8.5" fill="var(--white)">main model</text>
+              <rect x="168" y="146" width="114" height="18" fill="var(--panel-green-2)" stroke="var(--border-green)"/>
+              <text x="225" y="158" text-anchor="middle" font-family="monospace" font-size="8.5" fill="var(--white-dim)">fallback models</text>
+              <rect x="168" y="170" width="114" height="18" fill="var(--panel-green-2)" stroke="var(--border-green)"/>
+              <text x="225" y="182" text-anchor="middle" font-family="monospace" font-size="8.5" fill="var(--white-dim)">local model</text>
+            </svg>
+            <svg viewBox="0 0 300 200" role="button" aria-label="Email triage: rules first, then masking, then a model that returns only a category" tabindex="0" onclick="openLightboxFromThumb(this)" onkeydown="thumbKey(event, this)">
+              <rect x="0" y="0" width="300" height="200" fill="var(--bg-green)"/>
+              <line x1="150" y1="38" x2="150" y2="50" stroke="var(--gold-dim)"/>
+              <line x1="150" y1="74" x2="150" y2="86" stroke="var(--gold-dim)"/>
+              <line x1="150" y1="110" x2="150" y2="122" stroke="var(--gold-dim)"/>
+              <line x1="150" y1="146" x2="150" y2="158" stroke="var(--gold-dim)"/>
+              <rect x="60" y="14" width="180" height="24" fill="var(--panel-green-2)" stroke="var(--gold)"/>
+              <text x="150" y="29" text-anchor="middle" font-family="monospace" font-size="8.5" fill="var(--gold-bright)">incoming email</text>
+              <rect x="60" y="50" width="180" height="24" fill="var(--panel-green-2)" stroke="var(--gold-dim)"/>
+              <text x="150" y="65" text-anchor="middle" font-family="monospace" font-size="8.5" fill="var(--white)">rules decide what they can</text>
+              <rect x="60" y="86" width="180" height="24" fill="var(--panel-green-2)" stroke="var(--gold)"/>
+              <text x="150" y="101" text-anchor="middle" font-family="monospace" font-size="8.5" fill="var(--gold-bright)">mask amounts, IBAN, phone</text>
+              <rect x="60" y="122" width="180" height="24" fill="var(--panel-green-2)" stroke="var(--gold-dim)"/>
+              <text x="150" y="137" text-anchor="middle" font-family="monospace" font-size="8.5" fill="var(--white)">model returns a category</text>
+              <rect x="60" y="158" width="180" height="24" fill="var(--panel-green-2)" stroke="var(--gold-dim)"/>
+              <text x="150" y="173" text-anchor="middle" font-family="monospace" font-size="8.5" fill="var(--white)">important → Telegram</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="p-card">
+          <div class="p-card-head">
             <h3 data-i18n="tempasi_title">Tempasi — Template Marketplace</h3>
             <div class="card-switch" role="group" aria-label="View mode">
               <button class="cs-text active" onclick="toggleCardView(this)" aria-pressed="true" aria-label="Text"></button>
@@ -501,7 +558,7 @@
           </div>
           <div class="card-view active" data-view="text">
             <span class="p-card-tag" data-i18n="uri_tag">backend · systems design</span>
-            <p data-i18n="uri_desc">A small automation engine that runs JSON-defined scenarios: an actor delegates each step to a handler, a critic turns the result into continue/terminate — nothing smarter than that on purpose. Triggers resolve through a cascade of registries; guards stop runaway scenarios, and every failure takes one path to an onError hook. Built on it: a watcher that polls the Freelancehunt API and notifies me via Telegram and email, with at-least-once delivery. Covered by 37 tests.</p>
+            <p data-i18n="uri_desc">A small automation engine that runs JSON-defined scenarios: an actor delegates each step to a handler, a critic turns the result into continue/terminate — nothing smarter than that on purpose. Triggers resolve through a cascade of registries; guards stop runaway scenarios, and every failure takes one path to an onError hook. Built on it: a watcher that polls the Freelancehunt API and notifies me via Telegram and email, with at-least-once delivery. Covered by 37 tests. An extended version runs Leo, my AI assistant.</p>
             <div class="p-card-stack"><span>Node.js</span><span>ESM</span><span>node:test</span></div>
             <div class="p-card-links">
               <a class="p-card-link" href="https://github.com/Aleksim71/uri" target="_blank" rel="noopener" data-i18n="link_code">Source on GitHub</a>
@@ -621,6 +678,9 @@
       about_p2:"Over the last few years I've studied JavaScript, Node.js and Vue in depth, and I'm now building toward PostgreSQL. I build with AI-assisted workflows the way I'd use any other tool — for speed, while staying responsible for the architecture and every decision behind it. The projects below are the result.",
       skills_core_label:"Core stack", skills_focus_label:"Currently building toward",
       projects_heading:"projects",
+      leo_title:"Leo — Personal AI Assistant",
+      leo_tag:"ai assistant · built on Uri",
+      leo_desc:"My personal AI assistant, in daily use. I talk to it by voice from an iPhone or in Telegram; it plans my day, keeps notes and to-do lists, sorts incoming email, follows the news and searches job boards. An extended version of Uri handles whatever plain rules can decide, and language models do the rest: if the main model is unavailable, the next one in the chain takes over, with a local model as the last resort. Before an email reaches a model, amounts, account numbers, phone numbers and addresses are masked; file actions requested by a model pass a permission check first. 636 tests. The interface is in Russian, the source is private.",
       tempasi_title:"Tempasi — Template Marketplace",
       tempasi_tag:"fullstack · case study",
       tempasi_desc:"A marketplace for website templates with two access models: rent, or buy exclusively — each template can be sold only once, which the database enforces. Sellers upload a ZIP through the Cabinet; the app validates it, extracts a preview and serves the live demo from a separate origin. Payments run through a provider abstraction with idempotent webhooks, plus a credit ledger where credit reserved at checkout is released or consumed once the payment webhook confirms the outcome. 276 tests.",
@@ -629,7 +689,7 @@
       site_desc:"The site you're on right now. Vanilla JS, no framework: a custom mode-switcher between an atmosphere view and this portfolio, a hand-rolled EN/DE i18n layer, and an accessible lightbox with keyboard navigation and focus handling — all built from scratch.",
       uri_title:"Uri — Scenario Engine",
       uri_tag:"backend · systems design",
-      uri_desc:"A small automation engine that runs JSON-defined scenarios: an actor delegates each step to a handler, a critic turns the result into continue/terminate — nothing smarter than that on purpose. Triggers resolve through a cascade of registries; guards stop runaway scenarios, and every failure takes one path to an onError hook. Built on it: a watcher that polls the Freelancehunt API and notifies me via Telegram and email, with at-least-once delivery. Covered by 37 tests.",
+      uri_desc:"A small automation engine that runs JSON-defined scenarios: an actor delegates each step to a handler, a critic turns the result into continue/terminate — nothing smarter than that on purpose. Triggers resolve through a cascade of registries; guards stop runaway scenarios, and every failure takes one path to an onError hook. Built on it: a watcher that polls the Freelancehunt API and notifies me via Telegram and email, with at-least-once delivery. Covered by 37 tests. An extended version runs Leo, my AI assistant.",
       link_code:"Source on GitHub",
       link_live:"Live site",
       garden_caption:"A time to gather stones…",
@@ -650,6 +710,9 @@
       about_p2:"In den letzten Jahren habe ich mich intensiv mit JavaScript, Node.js und Vue beschäftigt und arbeite mich aktuell in PostgreSQL ein. Ich arbeite mit KI-gestützten Workflows wie mit jedem anderen Werkzeug — für Geschwindigkeit, während ich für die Architektur und jede Entscheidung dahinter verantwortlich bleibe. Die Projekte unten sind das Ergebnis.",
       skills_core_label:"Kernstack", skills_focus_label:"Aktueller Fokus",
       projects_heading:"projekte",
+      leo_title:"Leo — Persönlicher KI-Assistent",
+      leo_tag:"ki-assistent · auf basis von Uri",
+      leo_desc:"Mein persönlicher KI-Assistent, täglich im Einsatz. Ich spreche mit ihm per Sprache über das iPhone oder in Telegram; er plant meinen Tag, führt Notizen und To-do-Listen, sortiert eingehende E-Mails, verfolgt Nachrichten und durchsucht Jobbörsen. Eine erweiterte Version von Uri erledigt alles, was sich mit einfachen Regeln entscheiden lässt, den Rest übernehmen Sprachmodelle: Fällt das Hauptmodell aus, springt das nächste in der Kette ein, als letzte Reserve ein lokales Modell. Bevor eine E-Mail an ein Modell geht, werden Beträge, Kontonummern, Telefonnummern und Adressen maskiert; Dateiaktionen, die ein Modell anfordert, durchlaufen zuerst eine Rechteprüfung. 636 Tests. Die Oberfläche ist auf Russisch, der Quellcode ist nicht öffentlich.",
       tempasi_title:"Tempasi — Vorlagen-Marktplatz",
       tempasi_tag:"fullstack · fallstudie",
       tempasi_desc:"Ein Marktplatz für Website-Vorlagen mit zwei Zugriffsmodellen: Miete oder exklusiver Kauf — jede Vorlage wird nur ein einziges Mal verkauft, abgesichert durch die Datenbank. Verkäufer laden ein ZIP über das Cabinet hoch; die App prüft es, extrahiert eine Vorschau und liefert die Live-Demo von einem separaten Origin. Zahlungen laufen über eine Provider-Abstraktion mit idempotenten Webhooks, dazu ein Guthaben-Ledger: beim Checkout reserviertes Guthaben wird freigegeben oder verbraucht, sobald der Zahlungs-Webhook das Ergebnis bestätigt. 276 Tests.",
@@ -658,7 +721,7 @@
       site_desc:"Die Seite, auf der Sie sich gerade befinden. Vanilla JS, ohne Framework: ein selbstgebauter Modus-Umschalter zwischen der Atmosphäre-Ansicht und diesem Portfolio, eine handgeschriebene EN/DE-i18n-Schicht sowie eine barrierefreie Lightbox mit Tastaturnavigation und Fokus-Handling — alles von Grund auf selbst entwickelt.",
       uri_title:"Uri — Szenario-Engine",
       uri_tag:"backend · systemdesign",
-      uri_desc:"Eine kleine Automatisierungs-Engine, die JSON-definierte Szenarien ausführt: ein Actor delegiert jeden Schritt an einen Handler, ein Critic übersetzt das Ergebnis bewusst simpel in continue/terminate. Trigger werden über eine Kaskade von Registries aufgelöst; Schutzmechanismen stoppen außer Kontrolle geratene Szenarien, und jeder Fehler läuft über einen einzigen Pfad zum onError-Hook. Darauf aufgebaut: ein Watcher, der die Freelancehunt-API abfragt und mich per Telegram und E-Mail benachrichtigt — mit At-least-once-Zustellung. Abgedeckt durch 37 Tests.",
+      uri_desc:"Eine kleine Automatisierungs-Engine, die JSON-definierte Szenarien ausführt: ein Actor delegiert jeden Schritt an einen Handler, ein Critic übersetzt das Ergebnis bewusst simpel in continue/terminate. Trigger werden über eine Kaskade von Registries aufgelöst; Schutzmechanismen stoppen außer Kontrolle geratene Szenarien, und jeder Fehler läuft über einen einzigen Pfad zum onError-Hook. Darauf aufgebaut: ein Watcher, der die Freelancehunt-API abfragt und mich per Telegram und E-Mail benachrichtigt — mit At-least-once-Zustellung. Abgedeckt durch 37 Tests. Eine erweiterte Version treibt Leo an, meinen KI-Assistenten.",
       link_code:"Quellcode auf GitHub",
       link_live:"Live-Website",
       garden_caption:"Zeit fürs Steinesammeln…",
