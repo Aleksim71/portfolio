@@ -625,6 +625,61 @@
 
         <div class="p-card">
           <div class="p-card-head">
+            <h3 data-i18n="outreach_title">Outreach Pipeline — Data to Email</h3>
+            <div class="card-switch" role="group" aria-label="View mode">
+              <button class="cs-text active" onclick="toggleCardView(this)" aria-pressed="true" aria-label="Text"></button>
+              <button class="cs-img" onclick="toggleCardView(this)" aria-pressed="false" aria-label="Images"></button>
+            </div>
+          </div>
+          <div class="card-view active" data-view="text">
+            <span class="p-card-tag" data-i18n="outreach_tag">data pipeline · built on Uri · prototype</span>
+            <p data-i18n="outreach_desc">A tool for running and measuring small B2B email campaigns, built on Uri for my own projects Cento and Tempasi. Its first working base narrows a public US business register of about 13 million records down to 2,123 companies. DuckDB checks every record against one data contract; segments, email templates and batches are set up in a local admin panel. Batches respect mailbox limits and the recipient's time zone, and a shared registry prevents writing to the same address twice. Several wordings of the same email can be tested on the same audience: sign-ups exported from a project are matched back to the emails, and each version is rated by sign-ups per 100 delivered. Prototype: covered by automated tests, no campaign sent yet. Planned: pulling sign-ups directly from the project databases and unsubscribe handling. The source is private.</p>
+            <div class="p-card-stack"><span>Node.js</span><span>DuckDB</span><span>SQL</span><span>SMTP</span></div>
+          </div>
+          <div class="card-view card-images" data-view="img">
+            <svg viewBox="0 0 300 200" role="button" aria-label="Data funnel: about 13 million register records are filtered, checked by a data contract and turned into batches" tabindex="0" onclick="openLightboxFromThumb(this)" onkeydown="thumbKey(event, this)">
+              <rect x="0" y="0" width="300" height="200" fill="var(--bg-green)"/>
+              <line x1="150" y1="34" x2="150" y2="47" stroke="var(--gold-dim)"/>
+              <line x1="150" y1="71" x2="150" y2="84" stroke="var(--gold-dim)"/>
+              <line x1="150" y1="108" x2="150" y2="121" stroke="var(--gold-dim)"/>
+              <line x1="150" y1="145" x2="150" y2="158" stroke="var(--gold-dim)"/>
+              <rect x="50" y="10" width="200" height="24" fill="var(--panel-green-2)" stroke="var(--gold)"/>
+              <text x="150" y="25" text-anchor="middle" font-family="monospace" font-size="8.5" fill="var(--gold-bright)">register: ~13M records</text>
+              <rect x="50" y="47" width="200" height="24" fill="var(--panel-green-2)" stroke="var(--gold-dim)"/>
+              <text x="150" y="62" text-anchor="middle" font-family="monospace" font-size="8.5" fill="var(--white)">filter and match</text>
+              <rect x="50" y="84" width="200" height="24" fill="var(--panel-green-2)" stroke="var(--gold)"/>
+              <text x="150" y="99" text-anchor="middle" font-family="monospace" font-size="8.5" fill="var(--gold-bright)">DuckDB: data contract</text>
+              <rect x="50" y="121" width="200" height="24" fill="var(--panel-green-2)" stroke="var(--gold-dim)"/>
+              <text x="150" y="136" text-anchor="middle" font-family="monospace" font-size="8.5" fill="var(--white)">2,123 companies</text>
+              <rect x="50" y="158" width="200" height="24" fill="var(--panel-green-2)" stroke="var(--gold)"/>
+              <text x="150" y="173" text-anchor="middle" font-family="monospace" font-size="8.5" fill="var(--gold-bright)">segment + template → batch</text>
+            </svg>
+            <svg viewBox="0 0 300 200" role="button" aria-label="Feedback loop: segments, batch, sender, journal, matched sign-ups, compared email versions" tabindex="0" onclick="openLightboxFromThumb(this)" onkeydown="thumbKey(event, this)">
+              <rect x="0" y="0" width="300" height="200" fill="var(--bg-green)"/>
+              <line x1="130" y1="39" x2="170" y2="39" stroke="var(--gold-dim)"/>
+              <line x1="226" y1="52" x2="226" y2="87" stroke="var(--gold-dim)"/>
+              <line x1="226" y1="113" x2="226" y2="148" stroke="var(--gold-dim)"/>
+              <line x1="170" y1="161" x2="130" y2="161" stroke="var(--gold-dim)"/>
+              <line x1="74" y1="148" x2="74" y2="113" stroke="var(--gold-dim)"/>
+              <line x1="74" y1="87" x2="74" y2="52" stroke="var(--gold-dim)"/>
+              <rect x="18" y="26" width="112" height="26" fill="var(--panel-green-2)" stroke="var(--gold)"/>
+              <text x="74" y="42" text-anchor="middle" font-family="monospace" font-size="8.5" fill="var(--gold-bright)">segments</text>
+              <rect x="170" y="26" width="112" height="26" fill="var(--panel-green-2)" stroke="var(--gold-dim)"/>
+              <text x="226" y="42" text-anchor="middle" font-family="monospace" font-size="8.5" fill="var(--white)">batch</text>
+              <rect x="170" y="87" width="112" height="26" fill="var(--panel-green-2)" stroke="var(--gold-dim)"/>
+              <text x="226" y="103" text-anchor="middle" font-family="monospace" font-size="8.5" fill="var(--white)">sender: dry-run</text>
+              <rect x="170" y="148" width="112" height="26" fill="var(--panel-green-2)" stroke="var(--gold-dim)"/>
+              <text x="226" y="164" text-anchor="middle" font-family="monospace" font-size="8.5" fill="var(--white)">journal</text>
+              <rect x="18" y="148" width="112" height="26" fill="var(--panel-green-2)" stroke="var(--gold)"/>
+              <text x="74" y="164" text-anchor="middle" font-family="monospace" font-size="8.5" fill="var(--gold-bright)">sign-ups matched</text>
+              <rect x="18" y="87" width="112" height="26" fill="var(--panel-green-2)" stroke="var(--gold-dim)"/>
+              <text x="74" y="103" text-anchor="middle" font-family="monospace" font-size="8.5" fill="var(--white)">compare versions</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="p-card">
+          <div class="p-card-head">
             <h3 data-i18n="site_title">This Portfolio Site</h3>
             <div class="card-switch" role="group" aria-label="View mode">
               <button class="cs-text active" onclick="toggleCardView(this)" aria-pressed="true" aria-label="Text"></button>
@@ -690,6 +745,9 @@
       uri_title:"Uri — Scenario Engine",
       uri_tag:"backend · systems design",
       uri_desc:"A small automation engine that runs JSON-defined scenarios: an actor delegates each step to a handler, a critic turns the result into continue/terminate — nothing smarter than that on purpose. Triggers resolve through a cascade of registries; guards stop runaway scenarios, and every failure takes one path to an onError hook. Built on it: a watcher that polls the Freelancehunt API and notifies me via Telegram and email, with at-least-once delivery. Covered by 37 tests. An extended version runs Leo, my AI assistant.",
+      outreach_title:"Outreach Pipeline — Data to Email",
+      outreach_tag:"data pipeline · built on Uri · prototype",
+      outreach_desc:"A tool for running and measuring small B2B email campaigns, built on Uri for my own projects Cento and Tempasi. Its first working base narrows a public US business register of about 13 million records down to 2,123 companies. DuckDB checks every record against one data contract; segments, email templates and batches are set up in a local admin panel. Batches respect mailbox limits and the recipient's time zone, and a shared registry prevents writing to the same address twice. Several wordings of the same email can be tested on the same audience: sign-ups exported from a project are matched back to the emails, and each version is rated by sign-ups per 100 delivered. Prototype: covered by automated tests, no campaign sent yet. Planned: pulling sign-ups directly from the project databases and unsubscribe handling. The source is private.",
       link_code:"Source on GitHub",
       link_live:"Live site",
       garden_caption:"A time to gather stones…",
@@ -722,6 +780,9 @@
       uri_title:"Uri — Szenario-Engine",
       uri_tag:"backend · systemdesign",
       uri_desc:"Eine kleine Automatisierungs-Engine, die JSON-definierte Szenarien ausführt: ein Actor delegiert jeden Schritt an einen Handler, ein Critic übersetzt das Ergebnis bewusst simpel in continue/terminate. Trigger werden über eine Kaskade von Registries aufgelöst; Schutzmechanismen stoppen außer Kontrolle geratene Szenarien, und jeder Fehler läuft über einen einzigen Pfad zum onError-Hook. Darauf aufgebaut: ein Watcher, der die Freelancehunt-API abfragt und mich per Telegram und E-Mail benachrichtigt — mit At-least-once-Zustellung. Abgedeckt durch 37 Tests. Eine erweiterte Version treibt Leo an, meinen KI-Assistenten.",
+      outreach_title:"Outreach-Pipeline — von Daten zur E-Mail",
+      outreach_tag:"datenpipeline · auf basis von Uri · prototyp",
+      outreach_desc:"Ein Werkzeug, um kleine B2B-E-Mail-Kampagnen zu steuern und auszuwerten, auf Basis von Uri für meine eigenen Projekte Cento und Tempasi gebaut. Die erste Arbeitsbasis reduziert ein öffentliches US-Unternehmensregister mit rund 13 Millionen Einträgen auf 2.123 Unternehmen. DuckDB prüft jeden Datensatz gegen einen einheitlichen Datenvertrag; Segmente, E-Mail-Vorlagen und Versandpakete werden in einer lokalen Admin-Oberfläche angelegt. Die Planung berücksichtigt Postfachlimits und die Zeitzone der Empfänger, und ein gemeinsames Register verhindert, dass dieselbe Adresse zweimal angeschrieben wird. Mehrere Formulierungen derselben E-Mail lassen sich an derselben Zielgruppe testen: Aus einem Projekt exportierte Registrierungen werden den E-Mails zugeordnet, und jede Variante wird nach Registrierungen pro 100 zugestellten E-Mails bewertet. Prototyp: durch automatisierte Tests abgedeckt, noch keine Kampagne versendet. Geplant: Registrierungen direkt aus den Projektdatenbanken übernehmen und Abmeldungen verarbeiten. Der Quellcode ist nicht öffentlich.",
       link_code:"Quellcode auf GitHub",
       link_live:"Live-Website",
       garden_caption:"Zeit fürs Steinesammeln…",
